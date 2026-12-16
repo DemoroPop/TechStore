@@ -1,16 +1,17 @@
-﻿using System;
+﻿using DiplomaWPF.Models;
+using Mysqlx.Crud;
+using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using DiplomaWPF.Models;
-using System.Linq;
-using Mysqlx.Crud;
 
 namespace DiplomaWPF
 {
     public partial class MainWindow : Window
     {
-        private List<CartItem> cart = new List<CartItem>();
+        private ObservableCollection<CartItem> cart = new ObservableCollection<CartItem>();
         private List<Product> products = new List<Product>();
 
         public MainWindow()
@@ -28,7 +29,7 @@ namespace DiplomaWPF
         {
             if (product == null)
                 return;
-            CartItem existingItem = cart.Find(item => item.Product.Id == product.Id);
+            CartItem existingItem = cart.FirstOrDefault(item => item.Product.Id == product.Id);
             if (existingItem != null)
             {
                 existingItem.Quantity += 1;
@@ -162,8 +163,8 @@ namespace DiplomaWPF
 
         private void UpdateCartUI()
         {
-            CartCountText.Text = $"Товарів: {cart.Sum(item => item.Quantity)}";
-            CartTotalText.Text = $"{GetCartTotal():N0} грн";
+            CartCountText.Text = $"Items: {cart.Sum(item => item.Quantity)}";
+            CartTotalText.Text = $"{GetCartTotal():N0} UAH";
 
             CartItemsList.ItemsSource = null;
             CartItemsList.ItemsSource = cart;
