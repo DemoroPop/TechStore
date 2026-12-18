@@ -22,6 +22,7 @@ namespace DiplomaWPF
             products = db.GetProductList();
             ProductsList.ItemsSource = products;
             DropdownBox.SelectedIndex = 0;
+            CartItemsList.ItemsSource = cart;
 
             UpdateCartUI();
         }
@@ -165,9 +166,6 @@ namespace DiplomaWPF
         {
             CartCountText.Text = $"Items: {cart.Sum(item => item.Quantity)}";
             CartTotalText.Text = $"{GetCartTotal():N0} UAH";
-
-            CartItemsList.ItemsSource = null;
-            CartItemsList.ItemsSource = cart;
 
             if (cart.Count == 0)
             {
