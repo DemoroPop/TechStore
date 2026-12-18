@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 
-namespace DiplomaWPF
+namespace TechStore
 {
     internal class ProductRepository
     {

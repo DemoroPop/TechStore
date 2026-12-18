@@ -1,4 +1,4 @@
-﻿using DiplomaWPF.Models;
+﻿using TechStore.Models;
 using Mysqlx.Crud;
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace DiplomaWPF
+namespace TechStore
 {
     public partial class MainWindow : Window
     {

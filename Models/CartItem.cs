@@ -7,7 +7,7 @@ using System.ComponentModel;
 using System.Windows;
 
 
-namespace DiplomaWPF.Models
+namespace TechStore.Models
 {
     public class CartItem : INotifyPropertyChanged
     {
